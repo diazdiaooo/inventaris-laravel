@@ -18,9 +18,10 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
-    {
-        // Pakai tampilan paginasi sederhana buatan sendiri (tanpa Tailwind)
-        Paginator::defaultView('vendor.pagination.custom');
+  public function boot(): void
+{
+    if ($this->app->environment('production')) {
+        URL::forceScheme('https');
     }
+}
 }
